@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<p>
+    <h1>hello <%= user.name%></h1><br>
+
+    <p>share your post..</p><br>
+    <form action="/a" method="post">
+        <textarea name="postdata" placeholder="enter your postdata"></textarea><br><br>
+        <input type="submit" value="create new post"><br><br>
+    </form>
+    <p>your posts..</p><br><br>
+    <div id="container" style="display: flex;gap: 30px;flex-wrap: wrap;">
+        <% user.posts.forEach(function(val){%>
+            <div style="border: solid black 2px;">
+                <p style="color: blue;">@<%= user.username%></p>
+                <p><%=val.postdata%></p>
+                <p>Date : <%= val.date%></p>
+                <div id="like" style="display: flex;gap: 10px;justify-content: center;align-items: center;">
+                    <p><%= val.likes.length%></p>
+                    <a href="/like/<%=val._id%>"><%=val.likes.indexOf(user._id)==-1? "Like" : "Unlike"%></a>
+                    <a href="/edit/<%=val._id%>">edit</a>
+                </div>
+            </div>
+        <%})%>
+        
+        
+       
+    </div>
+</body>
+</html>
