@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <% posts.forEach(function(val){%>
+        <div style="border: solid black 2px;">
+            <p style="color: blue;">@<%= val.user.username%>
+            </p>
+            <p>
+                <%=val.postdata%>
+            </p>
+            <p>Date : <%= val.date.toDateString()%>
+            <div id="like" style="display: flex;gap: 10px;justify-content: center;align-items: center;">
+                    <p><%= val.likes.length%></p>
+                    <a href="/like2/<%=val._id%>"><%=val.likes.indexOf(user._id)==-1? "Like" : "Unlike"%></a>
+                   
+                </div>
+        <%})%>
+</body>
+</html>
